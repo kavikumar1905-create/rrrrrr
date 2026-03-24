@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Anemia Level Prediction</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+/* NAVBAR */
+
+.navbar{
+width:100%;
+background:#1f2937;
+color:white;
+padding:15px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:fixed;
+top:0;
+}
+
+.navbar a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+font-weight:bold;
+}
+
+/* BODY */
+
+body{
+background:linear-gradient(120deg,#ffe5e5,#ffccd5);
+padding-top:80px;
+}
+
+/* Floating Blood Cells */
+
+.cell{
+position:absolute;
+font-size:40px;
+opacity:0.15;
+animation:float 15s linear infinite;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh);
+}
+100%{
+transform:translateY(-100vh);
+}
+}
+
+/* MAIN CONTAINER */
+
+.container{
+width:80%;
+margin:auto;
+background:#f5f5f5;
+padding:40px;
+border-radius:10px;
+box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+/* TITLE */
+
+.title{
+text-align:center;
+font-size:45px;
+color:#b30000;
+margin-bottom:30px;
+}
+
+/* GRID FORM */
+
+.form-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+margin-top:20px;
+}
+
+.form-group{
+display:flex;
+flex-direction:column;
+}
+
+label{
+font-weight:bold;
+margin-bottom:5px;
+}
+
+input,select{
+padding:10px;
+border-radius:5px;
+border:1px solid #ccc;
+font-size:15px;
+}
+
+/* BUTTON */
+
+.btn{
+margin-top:40px;
+display:block;
+margin-left:auto;
+margin-right:auto;
+padding:15px 40px;
+font-size:18px;
+background:#2563eb;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.btn:hover{
+background:#1d4ed8;
+transform:scale(1.05);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Floating blood cells -->
+
+<div class="cell" style="left:10%;animation-delay:1s;">🩸</div>
+<div class="cell" style="left:20%;animation-delay:4s;">🩸</div>
+<div class="cell" style="left:40%;animation-delay:6s;">🩸</div>
+<div class="cell" style="left:60%;animation-delay:3s;">🩸</div>
+<div class="cell" style="left:80%;animation-delay:5s;">🩸</div>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+<h2>Anemia Prediction System</h2>
+
+<div>
+<a href="/about">About</a>
+<a href="/accuracy">Accuracy</a>
+<a href="/consultation">Doctor Consultation</a>
+<a href="/history">History</a>
+</div>
+
+</div>
+
+<!-- FORM CONTAINER -->
+
+<div class="container">
+
+<h1 class="title">🩸 Anemia Level Prediction</h1>
+
+<form action="/predict" method="POST">
+
+<div class="form-grid">
+
+    <!-- ALGORITHM -->
+
+<div class="form-group">
+<label>Algorithm</label>
+<select name="algorithm">
+<option value="rf">Random Forest</option>
+<option value="lr">Logistic Regression</option>
+<option value="svm">SVM</option>
+</select>
+</div>
+
+<!-- USER NAME -->
+
+<div class="form-group">
+<label>Name</label>
+<input type="text" name="name" placeholder="Enter your name" required>
+</div>
+
+<!-- AGE -->
+
+<div class="form-group">
+<label>Age</label>
+<input type="number" name="age" placeholder="Enter your age" required>
+</div>
+
+<!-- GENDER -->
+
+<div class="form-group">
+<label>Gender</label>
+<select name="gender">
+<option value="0">Male</option>
+<option value="1">Female</option>
+</select>
+</div>
+
+<!-- HEMOGLOBIN -->
+
+<div class="form-group">
+<label>Hemoglobin</label>
+<input type="number" name="hb" step="0.1" placeholder="6 – 17" required>
+</div>
+
+<!-- MCH -->
+
+<div class="form-group">
+<label>MCH</label>
+<input type="number" name="mch" step="0.1" placeholder="18 – 33" required>
+</div>
+
+<!-- MCHC -->
+
+<div class="form-group">
+<label>MCHC</label>
+<input type="number" name="mchc" step="0.1" placeholder="25 – 36" required>
+</div>
+
+<!-- MCV -->
+
+<div class="form-group">
+<label>MCV</label>
+<input type="number" name="mcv" step="0.1" placeholder="65 – 100" required>
+</div>
+
+</div>
+
+<button class="btn">🔬 Predict Anemia Level</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

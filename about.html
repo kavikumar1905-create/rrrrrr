@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>About - Anemia Prediction</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI;
+}
+
+/* BODY */
+
+body{
+
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+
+background:linear-gradient(120deg,#ffdde1,#ee9ca7);
+
+overflow:hidden;
+
+}
+
+/* floating blood cells */
+
+.cell{
+
+position:absolute;
+font-size:45px;
+
+opacity:0.15;
+
+animation:float 18s linear infinite;
+
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(100vh) rotate(0deg);
+}
+
+100%{
+transform:translateY(-120vh) rotate(360deg);
+}
+
+}
+
+/* container */
+
+.container{
+
+width:65%;
+max-width:750px;
+
+padding:40px;
+
+background:rgba(255,255,255,0.85);
+
+backdrop-filter:blur(10px);
+
+border-radius:20px;
+
+box-shadow:0 15px 40px rgba(0,0,0,0.3);
+
+text-align:center;
+
+animation:fade 1s ease;
+
+}
+
+/* animation */
+
+@keyframes fade{
+
+from{
+opacity:0;
+transform:translateY(30px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+/* title */
+
+h1{
+
+color:#c0392b;
+
+margin-bottom:20px;
+
+font-size:35px;
+
+}
+
+/* paragraph */
+
+p{
+
+font-size:17px;
+
+line-height:1.8;
+
+color:#333;
+
+margin-bottom:18px;
+
+text-align:justify;
+
+}
+
+/* highlight words */
+
+.highlight{
+
+color:#e74c3c;
+font-weight:bold;
+
+}
+
+/* button */
+
+.back-btn{
+
+margin-top:25px;
+
+padding:14px 35px;
+
+font-size:17px;
+
+border:none;
+
+border-radius:30px;
+
+background:linear-gradient(135deg,#e53935,#ff7675);
+
+color:white;
+
+cursor:pointer;
+
+transition:0.4s;
+
+}
+
+.back-btn:hover{
+
+transform:scale(1.08);
+
+box-shadow:0 0 20px red;
+
+}
+
+/* floating cells positions */
+
+</style>
+</head>
+
+<body>
+
+<!-- floating blood cells -->
+
+<div class="cell" style="left:10%;animation-delay:2s;">🩸</div>
+<div class="cell" style="left:25%;animation-delay:6s;">🩸</div>
+<div class="cell" style="left:40%;animation-delay:3s;">🩸</div>
+<div class="cell" style="left:60%;animation-delay:8s;">🩸</div>
+<div class="cell" style="left:80%;animation-delay:4s;">🩸</div>
+
+<div class="container">
+
+<h1>🩸 About Anemia Level Prediction</h1>
+
+<p>
+The <span class="highlight">Anemia Level Prediction System</span> is a Machine Learning based
+healthcare application designed to detect anemia using blood test parameters such as
+<span class="highlight">Hemoglobin, MCH, MCHC, MCV</span> and <span class="highlight">Gender</span>.
+</p>
+
+<p>
+This project applies multiple machine learning algorithms including
+<span class="highlight">Random Forest</span>, 
+<span class="highlight">Logistic Regression</span> and 
+<span class="highlight">Support Vector Machine (SVM)</span>
+to analyze medical datasets and provide accurate predictions.
+</p>
+
+<p>
+The main goal of this system is to assist doctors and healthcare professionals in
+<span class="highlight">early detection of anemia</span>,
+reduce manual diagnosis errors and improve medical decision making.
+</p>
+
+<a href="{{ url_for('home') }}">
+<button class="back-btn">⬅ Back to Home</button>
+</a>
+
+</div>
+
+</body>
+</html>

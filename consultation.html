@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Doctor Consultation & Appointment</title>
+
+<style>
+
+/* BODY */
+
+body{
+    margin:0;
+    min-height:100vh;
+    font-family:Arial;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: radial-gradient(circle at top left, #fde0e0, #ffd6d6);
+    overflow:hidden;
+}
+
+/* FLOATING EFFECT */
+
+.blood-cell{
+    position:absolute;
+    width:40px;
+    height:40px;
+    background: radial-gradient(circle,#e53935,#b71c1c);
+    border-radius:50%;
+    opacity:0.3;
+    animation:float 10s infinite linear;
+}
+
+@keyframes float{
+    0%{transform:translateY(100vh);}
+    100%{transform:translateY(-100px);}
+}
+
+/* CONTAINER */
+
+.consult-box{
+    width:500px;
+    background:#ffffffdd;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.25);
+    text-align:center;
+    z-index:1;
+}
+
+/* TEXT */
+
+.hospital{
+    font-size:26px;
+    font-weight:bold;
+    color:#d32f2f;
+}
+
+.doc-name{
+    font-size:20px;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+.special{
+    color:#555;
+    margin-bottom:20px;
+}
+
+/* INFO */
+
+.info{
+    background:#fdf0f0;
+    padding:15px;
+    border-radius:10px;
+    text-align:left;
+    margin-bottom:20px;
+}
+
+/* BUTTONS */
+
+.btn{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:none;
+    border-radius:25px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.call{background:#4caf50;color:white;}
+.mail{background:#2196f3;color:white;}
+.book{background:#ff9800;color:white;}
+.back{background:#f44336;color:white;}
+
+.btn:hover{
+    transform:scale(1.03);
+}
+
+/* FORM */
+
+.appointment-form{
+    margin-top:20px;
+    text-align:left;
+}
+
+.appointment-form input,
+.appointment-form select{
+    width:100%;
+    padding:10px;
+    margin-bottom:12px;
+    border-radius:10px;
+    border:1px solid #ccc;
+}
+
+/* SUCCESS MESSAGE */
+
+.success-msg{
+    background:#4CAF50;
+    color:white;
+    padding:10px;
+    border-radius:10px;
+    margin-bottom:15px;
+    text-align:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- FLOATING EFFECT -->
+<div class="blood-cell" style="left:20%; animation-duration:8s;"></div>
+<div class="blood-cell" style="left:60%; animation-duration:12s;"></div>
+<div class="blood-cell" style="left:40%; animation-duration:10s;"></div>
+
+<div class="consult-box">
+
+    <!-- SUCCESS MESSAGE -->
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="success-msg">
+          {{ messages[0] }}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <div class="hospital">🏥 Apex Medical Center</div>
+    <h2>Doctor Consultation</h2>
+
+    <div class="doc-name">👨‍⚕️ Dr. Arjun Srinivasan</div>
+    <div class="special">Hematologist</div>
+
+    <div class="info">
+        <p><b>Address:</b> Chennai, India</p>
+        <p><b>Phone:</b> +91 9876543210</p>
+        <p><b>Email:</b> dr.arjun@apex.com</p>
+        <p><b>Time:</b> 09 AM - 06 PM</p>
+    </div>
+
+    <button class="btn call" onclick="window.location.href='tel:+919876543210'">Call Doctor</button>
+    <button class="btn mail" onclick="window.location.href='mailto:dr.arjun@apex.com'">Send Email</button>
+
+    <!-- FORM START -->
+    <form method="POST" action="/book_appointment">
+
+    <div class="appointment-form">
+        <h3>Book Appointment</h3>
+
+        <input type="text" name="name" placeholder="Full Name" required>
+
+        <input type="email" name="email" placeholder="Email" required>
+
+        <input type="tel" name="phone" placeholder="Phone Number" required>
+
+        <input type="date" name="date" required>
+
+        <select name="time" required>
+            <option value="">Select Time Slot</option>
+            <option>09:00 AM - 10:00 AM</option>
+            <option>10:00 AM - 11:00 AM</option>
+            <option>11:00 AM - 12:00 PM</option>
+            <option>03:00 PM - 04:00 PM</option>
+        </select>
+
+        <button type="submit" class="btn book">Book Appointment</button>
+    </div>
+
+    </form>
+    <!-- FORM END -->
+
+    <a href="{{ url_for('home') }}">
+        <button class="btn back">Back to Home</button>
+    </a>
+
+</div>
+
+</body>
+</html>

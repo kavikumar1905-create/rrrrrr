@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Patient History</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg,#74ebd5,#9face6);
+padding:40px;
+}
+
+h2{
+text-align:center;
+color:#2c3e50;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:30px;
+background:#fff;
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+th,td{
+padding:12px;
+text-align:center;
+}
+
+th{
+background:#34495e;
+color:#fff;
+}
+
+tr:nth-child(even){
+background:#f2f2f2;
+}
+
+.btn-area{
+text-align:center;
+margin-top:30px;
+}
+
+.back-btn{
+padding:12px 28px;
+background: linear-gradient(135deg,#27ae60,#2ecc71);
+color:white;
+border:none;
+border-radius:25px;
+font-size:15px;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+.back-btn:hover{
+transform:scale(1.05);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Patient Prediction History</h2>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Age</th>
+<th>Gender</th>
+<th>HB</th>
+<th>MCH</th>
+<th>MCHC</th>
+<th>MCV</th>
+<th>Prediction</th>
+<th>Date</th>
+</tr>
+
+{% for row in history %}
+
+<tr>
+
+<td>{{ row[0] }}</td>
+
+<!-- NAME -->
+<td>{{ row[1] }}</td>
+
+<!-- AGE -->
+<td>{{ row[2] }}</td>
+
+<!-- GENDER -->
+<td>
+{% if row[3] == "Male" %}
+Male
+{% else %}
+Female
+{% endif %}
+</td>
+
+<td>{{ row[4] }}</td>
+<td>{{ row[5] }}</td>
+<td>{{ row[6] }}</td>
+<td>{{ row[7] }}</td>
+
+<td>
+{% if row[8] == "Normal" %}
+<span style="color:green;font-weight:bold;">{{ row[8] }}</span>
+{% else %}
+<span style="color:red;font-weight:bold;">{{ row[8] }}</span>
+{% endif %}
+</td>
+
+<td>{{ row[9] }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<div class="btn-area">
+
+<a href="{{ url_for('home') }}">
+<button class="back-btn">⬅ Back to Home</button>
+</a>
+
+</div>
+
+</body>
+</html>
